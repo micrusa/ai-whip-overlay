@@ -1,0 +1,14 @@
+[Unit]
+Description=AI Whip Overlay (Antigravity & Codex activity overlay)
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.local/bin/ai-whip-overlay --replace
+Restart=on-failure
+RestartSec=2
+Environment=DISPLAY=:0
+Environment=XAUTHORITY=%h/.Xauthority
+
+[Install]
+WantedBy=default.target
